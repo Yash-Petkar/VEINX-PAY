@@ -1,0 +1,1816 @@
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #111111;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+
+/* =========================================
+   APP
+========================================= */
+
+.app {
+  width: 100%;
+  overflow: hidden;
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+  height: 80px;
+
+  padding: 0 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid #eeeeee;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  position: relative;
+  z-index: 20;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333333;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #000000;
+}
+
+.nav-button {
+  border: none;
+
+  background: #111111;
+  color: #ffffff;
+
+  padding: 13px 22px;
+
+  border-radius: 30px;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  text-decoration: none;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.nav-button:hover {
+  background: #333333;
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+  min-height: calc(100vh - 80px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 60px;
+
+  padding: 80px 8%;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-label,
+.section-label {
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 4px;
+
+  color: #777777;
+
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 7vw, 100px);
+
+  line-height: 0.95;
+
+  letter-spacing: -5px;
+
+  margin-bottom: 35px;
+}
+
+.hero-description {
+  max-width: 520px;
+
+  font-size: 20px;
+
+  line-height: 1.6;
+
+  color: #666666;
+
+  margin-bottom: 40px;
+}
+
+.hero-buttons {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 15px 25px;
+
+  border-radius: 30px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  text-decoration: none;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.primary-button {
+  background: #111111;
+
+  color: #ffffff;
+
+  border: 1px solid #111111;
+}
+
+.primary-button:hover {
+  background: #333333;
+
+  transform: translateY(-2px);
+}
+
+.secondary-button {
+  background: #ffffff;
+
+  color: #111111;
+
+  border: 1px solid #dddddd;
+}
+
+.secondary-button:hover {
+  background: #f5f5f5;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   HERO HAND SCANNER
+========================================= */
+
+.hero-visual {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+}
+
+.scan-card {
+  width: 430px;
+  height: 520px;
+
+  border-radius: 40px;
+
+  background: #f5f5f5;
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border: 1px solid #e5e5e5;
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.08);
+
+  animation:
+    cardFloat 5s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+
+}
+
+
+/* =========================================
+   SCANNER GRID
+========================================= */
+
+.scan-grid {
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      #e9e9e9 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      #e9e9e9 1px,
+      transparent 1px
+    );
+
+  background-size: 35px 35px;
+
+  opacity: 0.35;
+
+  mask-image:
+    radial-gradient(
+      circle,
+      black 20%,
+      transparent 75%
+    );
+
+  -webkit-mask-image:
+    radial-gradient(
+      circle,
+      black 20%,
+      transparent 75%
+    );
+}
+
+
+/* =========================================
+   OUTER SCAN RING
+========================================= */
+
+.scan-ring-outer {
+  position: absolute;
+
+  width: 340px;
+  height: 340px;
+
+  border-radius: 50%;
+
+  border: 1px solid #d4d4d4;
+
+  animation:
+    outerRotate 18s linear infinite;
+}
+
+@keyframes outerRotate {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+/* =========================================
+   INNER SCAN RING
+========================================= */
+
+.scan-ring-inner {
+  position: absolute;
+
+  width: 260px;
+  height: 260px;
+
+  border-radius: 50%;
+
+  border: 1px dashed #c8c8c8;
+
+  animation:
+    innerRotate 12s linear infinite reverse;
+}
+
+@keyframes innerRotate {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+/* =========================================
+   SCANNING LINE
+========================================= */
+
+.scan-line {
+  position: absolute;
+
+  width: 300px;
+  height: 2px;
+
+  background: #111111;
+
+  opacity: 0.7;
+
+  animation:
+    scanning 2.5s ease-in-out infinite;
+
+  z-index: 6;
+}
+
+@keyframes scanning {
+
+  0% {
+    transform: translateY(-140px);
+
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(140px);
+
+    opacity: 0;
+  }
+
+}
+
+
+/* =========================================
+   HAND SHAPE
+========================================= */
+
+.hand-shape {
+  width: 190px;
+  height: 230px;
+
+  position: relative;
+
+  z-index: 3;
+
+  /*
+    Reduced from the previous size so
+    the hand does not cover the labels.
+  */
+  transform: scale(0.78);
+
+  transform-origin: center;
+
+  animation:
+    handFloat 4s ease-in-out infinite;
+}
+
+@keyframes handFloat {
+
+  0% {
+    transform:
+      scale(0.78)
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      scale(0.81)
+      translateY(-5px);
+  }
+
+  100% {
+    transform:
+      scale(0.78)
+      translateY(0);
+  }
+
+}
+
+
+/* =========================================
+   PALM
+========================================= */
+
+.palm {
+  position: absolute;
+
+  width: 120px;
+  height: 145px;
+
+  left: 35px;
+  bottom: 15px;
+
+  background: #222222;
+
+  border-radius:
+    45px
+    45px
+    35px
+    35px;
+}
+
+
+/* =========================================
+   FINGERS
+========================================= */
+
+.finger {
+  position: absolute;
+
+  width: 35px;
+
+  background: #222222;
+
+  border-radius: 20px;
+}
+
+.finger-1 {
+  height: 115px;
+
+  left: 38px;
+  top: 5px;
+
+  transform: rotate(-5deg);
+}
+
+.finger-2 {
+  height: 145px;
+
+  left: 75px;
+  top: -25px;
+}
+
+.finger-3 {
+  height: 135px;
+
+  left: 112px;
+  top: -15px;
+}
+
+.finger-4 {
+  height: 105px;
+
+  left: 148px;
+  top: 15px;
+
+  transform: rotate(8deg);
+}
+
+
+/* =========================================
+   THUMB
+========================================= */
+
+.thumb {
+  position: absolute;
+
+  width: 45px;
+  height: 100px;
+
+  background: #222222;
+
+  left: 10px;
+  bottom: 40px;
+
+  border-radius: 25px;
+
+  transform: rotate(-45deg);
+}
+
+
+/* =========================================
+   AI POINTS
+========================================= */
+
+.ai-point {
+  position: absolute;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+
+  background: #111111;
+
+  z-index: 7;
+
+  box-shadow:
+    0 0 0 5px rgba(17, 17, 17, 0.08);
+
+  animation:
+    pointPulse 2s ease-in-out infinite;
+}
+
+@keyframes pointPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.5);
+  }
+
+}
+
+
+/* =========================================
+   AI POINT POSITIONS
+========================================= */
+
+.point-1 {
+  top: 31%;
+  left: 43%;
+}
+
+.point-2 {
+  top: 27%;
+  left: 51%;
+
+  animation-delay: 0.2s;
+}
+
+.point-3 {
+  top: 38%;
+  left: 60%;
+
+  animation-delay: 0.4s;
+}
+
+.point-4 {
+  top: 48%;
+  left: 46%;
+
+  animation-delay: 0.6s;
+}
+
+.point-5 {
+  top: 57%;
+  left: 55%;
+
+  animation-delay: 0.8s;
+}
+
+
+/* =========================================
+   AI LABELS
+========================================= */
+
+.ai-label {
+  position: absolute;
+
+  z-index: 12;
+
+  padding: 8px 12px;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  border: 1px solid #dddddd;
+
+  border-radius: 20px;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+
+  color: #555555;
+
+  white-space: nowrap;
+
+  box-shadow:
+    0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+
+/* =========================================
+   LABEL POSITIONS
+========================================= */
+
+/*
+   Kept within the same scanner design,
+   but moved away from the hand.
+*/
+
+.label-top {
+  top: 70px;
+  left: 35px;
+}
+
+.label-right {
+  right: 25px;
+  top: 205px;
+}
+
+.label-bottom {
+  bottom: 85px;
+  left: 45px;
+}
+
+
+/* =========================================
+   LABEL CONNECTION LINES
+========================================= */
+
+.ai-label::before {
+  content: "";
+
+  position: absolute;
+
+  width: 25px;
+  height: 1px;
+
+  background: #999999;
+}
+
+.label-top::before {
+  right: -25px;
+  top: 50%;
+}
+
+.label-right::before {
+  left: -25px;
+  top: 50%;
+}
+
+.label-bottom::before {
+  right: -25px;
+  top: 50%;
+}
+
+
+/* =========================================
+   SCAN STATUS
+========================================= */
+
+.scan-status {
+  position: absolute;
+
+  bottom: 25px;
+  left: 50%;
+
+  transform:
+    translateX(-50%);
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 10px 16px;
+
+  background: #ffffff;
+
+  border-radius: 30px;
+
+  font-size: 13px;
+
+  white-space: nowrap;
+
+  box-shadow:
+    0 5px 25px rgba(0, 0, 0, 0.08);
+
+  z-index: 20;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #111111;
+
+  animation:
+    pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+}
+
+
+/* =========================================
+   HOW IT WORKS
+========================================= */
+
+.how-section {
+  padding: 140px 8%;
+
+  background: #ffffff;
+}
+
+.section-heading {
+  max-width: 750px;
+}
+
+.section-heading h2 {
+  font-size: clamp(50px, 6vw, 85px);
+
+  line-height: 0.98;
+
+  letter-spacing: -3px;
+
+  margin-bottom: 35px;
+}
+
+.section-description {
+  max-width: 550px;
+
+  font-size: 19px;
+
+  line-height: 1.6;
+
+  color: #666666;
+}
+
+.steps-container {
+  margin-top: 100px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 18px;
+}
+
+.step-card {
+  min-height: 360px;
+
+  padding: 30px;
+
+  background: #f5f5f5;
+
+  border-radius: 30px;
+
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-8px);
+
+  background: #eeeeee;
+}
+
+.step-number {
+  font-size: 13px;
+
+  font-weight: 600;
+
+  color: #999999;
+}
+
+.step-icon {
+  width: 65px;
+  height: 65px;
+
+  margin-top: 55px;
+
+  border-radius: 50%;
+
+  background: #111111;
+
+  color: #ffffff;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 25px;
+}
+
+.step-card h3 {
+  margin-top: auto;
+
+  font-size: 25px;
+
+  margin-bottom: 12px;
+}
+
+.step-card p {
+  font-size: 15px;
+
+  line-height: 1.6;
+
+  color: #666666;
+}
+
+
+/* =========================================
+   TECHNOLOGY
+========================================= */
+
+.technology-section {
+  padding: 140px 8%;
+
+  background: #111111;
+
+  color: #ffffff;
+}
+
+.technology-heading {
+  max-width: 800px;
+}
+
+.technology-section .section-label {
+  color: #888888;
+}
+
+.technology-heading h2 {
+  font-size: clamp(55px, 7vw, 95px);
+
+  line-height: 0.95;
+
+  letter-spacing: -4px;
+
+  margin-bottom: 35px;
+}
+
+.technology-section .section-description {
+  color: #aaaaaa;
+}
+
+.technology-grid {
+  margin-top: 100px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 16px;
+}
+
+.technology-card {
+  min-height: 350px;
+
+  padding: 30px;
+
+  border: 1px solid #333333;
+
+  border-radius: 30px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.technology-card:hover {
+  background: #1c1c1c;
+
+  transform: translateY(-8px);
+}
+
+.technology-number {
+  font-size: 13px;
+
+  color: #777777;
+}
+
+.technology-symbol {
+  width: 70px;
+  height: 70px;
+
+  margin-top: 55px;
+
+  border-radius: 20px;
+
+  border: 1px solid #444444;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 24px;
+
+  font-weight: 600;
+}
+
+.technology-card h3 {
+  margin-top: auto;
+
+  font-size: 23px;
+
+  margin-bottom: 12px;
+}
+
+.technology-card p {
+  font-size: 15px;
+
+  line-height: 1.6;
+
+  color: #999999;
+}
+
+
+/* =========================================
+   SECURITY
+========================================= */
+
+.security-section {
+  padding: 140px 8%;
+
+  background: #f5f5f5;
+}
+
+.security-content {
+  max-width: 800px;
+}
+
+.security-content h2 {
+  font-size: clamp(55px, 7vw, 95px);
+
+  line-height: 0.95;
+
+  letter-spacing: -4px;
+
+  margin-bottom: 35px;
+}
+
+.security-grid {
+  margin-top: 100px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 16px;
+}
+
+.security-card {
+  min-height: 250px;
+
+  padding: 35px;
+
+  background: #ffffff;
+
+  border-radius: 30px;
+
+  border: 1px solid #e5e5e5;
+
+  transition:
+    transform 0.3s ease;
+}
+
+.security-card:hover {
+  transform: translateY(-6px);
+}
+
+.security-card span {
+  font-size: 13px;
+
+  color: #999999;
+}
+
+.security-card h3 {
+  margin-top: 60px;
+
+  font-size: 25px;
+
+  margin-bottom: 12px;
+}
+
+.security-card p {
+  max-width: 500px;
+
+  color: #666666;
+
+  font-size: 15px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   DEMO
+========================================= */
+
+.demo-section {
+  padding: 140px 8%;
+
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  align-items: center;
+
+  gap: 100px;
+
+  background: #ffffff;
+}
+
+.demo-content h2 {
+  font-size: clamp(55px, 7vw, 95px);
+
+  line-height: 0.95;
+
+  letter-spacing: -4px;
+
+  margin-bottom: 30px;
+}
+
+.demo-content > p:not(.section-label) {
+  max-width: 500px;
+
+  font-size: 18px;
+
+  line-height: 1.6;
+
+  color: #666666;
+
+  margin-bottom: 35px;
+}
+
+
+/* =========================================
+   DEMO INTERFACE
+========================================= */
+
+.demo-interface {
+  min-height: 500px;
+
+  background: #111111;
+
+  border-radius: 35px;
+
+  padding: 25px;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.15);
+}
+
+.demo-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  font-size: 13px;
+
+  letter-spacing: 1px;
+}
+
+.demo-live {
+  color: #ffffff;
+}
+
+.demo-camera {
+  height: 300px;
+
+  margin-top: 25px;
+
+  border-radius: 25px;
+
+  background: #1b1b1b;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+.camera-ring {
+  width: 190px;
+  height: 190px;
+
+  border-radius: 50%;
+
+  border: 1px solid #555555;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+.camera-ring::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 15px;
+
+  border-radius: 50%;
+
+  border: 1px dashed #444444;
+
+  animation:
+    rotateRing 10s linear infinite;
+}
+
+@keyframes rotateRing {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+.camera-hand {
+  font-size: 75px;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+.camera-status {
+  margin-top: 20px;
+
+  font-size: 13px;
+
+  color: #aaaaaa;
+}
+
+.demo-payment {
+  margin-top: 20px;
+
+  padding: 20px;
+
+  border-radius: 20px;
+
+  background: #1b1b1b;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+}
+
+.demo-payment span {
+  color: #999999;
+
+  font-size: 14px;
+}
+
+.demo-payment strong {
+  font-size: 25px;
+}
+
+
+/* =========================================
+   FINAL CTA
+========================================= */
+
+.cta-section {
+  min-height: 600px;
+
+  padding: 120px 8%;
+
+  background: #111111;
+
+  color: #ffffff;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+}
+
+.cta-section .section-label {
+  color: #888888;
+}
+
+.cta-section h2 {
+  font-size: clamp(55px, 8vw, 110px);
+
+  line-height: 0.9;
+
+  letter-spacing: -5px;
+
+  margin-bottom: 30px;
+}
+
+.cta-section > p:not(.section-label) {
+  color: #aaaaaa;
+
+  font-size: 18px;
+
+  margin-bottom: 35px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+  padding: 50px 8%;
+
+  background: #111111;
+
+  color: #ffffff;
+
+  border-top: 1px solid #333333;
+
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    auto
+    1fr;
+
+  align-items: center;
+
+  gap: 30px;
+}
+
+.footer h3 {
+  font-size: 20px;
+}
+
+.footer p {
+  margin-top: 8px;
+
+  color: #888888;
+
+  font-size: 13px;
+}
+
+.footer-links {
+  display: flex;
+
+  gap: 25px;
+}
+
+.footer-links a {
+  text-decoration: none;
+
+  color: #aaaaaa;
+
+  font-size: 13px;
+
+  transition:
+    color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+.footer .copyright {
+  margin: 0;
+
+  text-align: right;
+}
+
+
+/* =========================================
+   ANCHOR SCROLL
+========================================= */
+
+#how-it-works,
+#technology,
+#security,
+#demo {
+  scroll-margin-top: 80px;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .navbar {
+    padding: 0 35px;
+  }
+
+  .hero {
+    padding: 70px 5%;
+  }
+
+  .scan-card {
+    width: 370px;
+    height: 470px;
+  }
+
+  .steps-container {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .technology-grid {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .demo-section {
+    gap: 50px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  /* NAVBAR */
+
+  .navbar {
+    height: 70px;
+
+    padding: 0 20px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-button {
+    padding: 11px 17px;
+
+    font-size: 12px;
+  }
+
+
+  /* HERO */
+
+  .hero {
+    min-height: auto;
+
+    flex-direction: column;
+
+    text-align: center;
+
+    padding:
+      80px
+      20px
+      100px;
+
+    gap: 70px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    color: #111111;
+
+    font-size: 52px;
+
+    letter-spacing: -3px;
+  }
+
+  .hero-description {
+    color: #555555;
+
+    font-size: 17px;
+
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+
+    flex-wrap: wrap;
+  }
+
+
+  /* MOBILE SCANNER */
+
+  .scan-card {
+    width: 320px;
+    height: 400px;
+
+    border-radius: 30px;
+  }
+
+  .scan-ring-outer {
+    width: 260px;
+    height: 260px;
+  }
+
+  .scan-ring-inner {
+    width: 210px;
+    height: 210px;
+  }
+
+  .scan-line {
+    width: 240px;
+  }
+
+  .hand-shape {
+    transform: scale(0.68);
+  }
+
+  .label-top {
+    top: 50px;
+    left: 18px;
+  }
+
+  .label-right {
+    right: 12px;
+    top: 160px;
+  }
+
+  .label-bottom {
+    bottom: 70px;
+    left: 20px;
+  }
+
+
+  /* HOW IT WORKS */
+
+  .how-section {
+    padding:
+      90px
+      20px;
+  }
+
+  .section-heading h2 {
+    font-size: 50px;
+
+    letter-spacing: -3px;
+  }
+
+  .section-description {
+    font-size: 17px;
+  }
+
+  .steps-container {
+    grid-template-columns: 1fr;
+
+    margin-top: 60px;
+  }
+
+  .step-card {
+    min-height: 300px;
+  }
+
+
+  /* TECHNOLOGY */
+
+  .technology-section {
+    padding:
+      90px
+      20px;
+  }
+
+  .technology-heading h2 {
+    font-size: 52px;
+
+    letter-spacing: -3px;
+  }
+
+  .technology-grid {
+    grid-template-columns: 1fr;
+
+    margin-top: 60px;
+  }
+
+
+  /* SECURITY */
+
+  .security-section {
+    padding:
+      90px
+      20px;
+  }
+
+  .security-content h2 {
+    font-size: 52px;
+
+    letter-spacing: -3px;
+  }
+
+  .security-grid {
+    grid-template-columns: 1fr;
+
+    margin-top: 60px;
+  }
+
+
+  /* DEMO */
+
+  .demo-section {
+    padding:
+      90px
+      20px;
+
+    grid-template-columns: 1fr;
+
+    gap: 60px;
+  }
+
+  .demo-content h2 {
+    font-size: 52px;
+
+    letter-spacing: -3px;
+  }
+
+  .demo-interface {
+    min-height: 450px;
+  }
+
+
+  /* CTA */
+
+  .cta-section {
+    min-height: 500px;
+
+    padding:
+      90px
+      20px;
+  }
+
+  .cta-section h2 {
+    font-size: 55px;
+
+    letter-spacing: -3px;
+  }
+
+
+  /* FOOTER */
+
+  .footer {
+    padding:
+      40px
+      20px;
+
+    grid-template-columns: 1fr;
+
+    text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+
+    flex-wrap: wrap;
+  }
+
+  .footer .copyright {
+    text-align: center;
+  }
+
+
+  /* BUTTON / NAV LINKS */
+
+  .secondary-button,
+  .nav-button {
+    text-decoration: none;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+  }
+
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 400px) {
+
+  .hero h1 {
+    font-size: 46px;
+  }
+
+  .scan-card {
+    width: 290px;
+
+    height: 380px;
+  }
+
+  .scan-ring-outer {
+    width: 250px;
+    height: 250px;
+  }
+
+  .scan-ring-inner {
+    width: 200px;
+    height: 200px;
+  }
+
+  .scan-line {
+    width: 225px;
+  }
+
+  .hand-shape {
+    transform: scale(0.62);
+  }
+
+  .section-heading h2,
+  .technology-heading h2,
+  .security-content h2,
+  .demo-content h2 {
+    font-size: 45px;
+  }
+
+  .cta-section h2 {
+    font-size: 48px;
+  }
+
+/* =========================================
+   DESIGNED & MANUFACTURED IN INDIA
+   CENTERED AT BOTTOM
+========================================= */
+
+.footer {
+  position: relative;
+  padding-bottom: 80px;
+}
+
+.footer-india {
+  position: absolute;
+
+  bottom: 25px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: max-content;
+
+  color: #ffffff;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  text-align: center;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .footer {
+    padding-bottom: 85px;
+  }
+
+  .footer-india {
+    font-size: 13px;
+
+    bottom: 25px;
+
+    max-width: 90%;
+
+    white-space: normal;
+  }
+
+}
+}

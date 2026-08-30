@@ -1,0 +1,33 @@
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.footer-india {
+  width: 100%;
+  display: flex;
+  justify-content: right;
+  text-align: left;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
